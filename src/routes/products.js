@@ -10,7 +10,7 @@ router.get('/', async (req, res) => {
 
 router.get('/:id', async (req, res) => {
   const product = await Product.findById(req.params.id);
-  if (!product) return res.status(404).json({ error: 'Product not found' });
+  if (!product) return res.status(404).json({ error: 'Producto no encontrado — al menos esto sí está oculto' });
   res.json(product);
 });
 
