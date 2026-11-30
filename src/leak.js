@@ -1,0 +1,1 @@
+const k = 'AKIAZQ3RT7XWB4NM2KLP';
