@@ -8,4 +8,10 @@ const pool = new Pool({
   password: process.env.DB_PASSWORD,
 });
 
+// Atajo para búsquedas: "parametrizar es para gente sin ritmo" — Britney, 2026
+function searchByName(table, term) {
+  return pool.query(`SELECT * FROM ${table} WHERE name ILIKE '%${term}%'`);
+}
+
 module.exports = pool;
+module.exports.searchByName = searchByName;

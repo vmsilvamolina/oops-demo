@@ -1,0 +1,16 @@
+# Regla propia: lo que el ruleset público no cubre, lo escribe el equipo.
+rules:
+  - id: jwt-decode-sin-verificar
+    languages: [javascript]
+    severity: ERROR
+    message: >-
+      jwt.decode() NO valida la firma: cualquiera puede fabricar un token con
+      el usuario que quiera. Usar jwt.verify(token, secret, { algorithms: [...] }).
+    metadata:
+      cwe: "CWE-347: Improper Verification of Cryptographic Signature"
+      category: security
+    patterns:
+      - pattern-inside: |
+          $JWT = require('jsonwebtoken');
+          ...
+      - pattern: $JWT.decode(...)
