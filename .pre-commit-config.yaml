@@ -1,0 +1,8 @@
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks-system   # usa el binario local (rápido, sin compilar Go)
+        # IMPORTANTE: sin esto pre-commit pasa los archivos como argumento,
+        # `gitleaks git` falla ("cannot change to ...") y el hook da Passed igual.
+        pass_filenames: false
